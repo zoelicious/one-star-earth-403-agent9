@@ -1,19 +1,17 @@
-// One-Star Earth — an alien's verdict.
-// A one-star hotel review of Earth, written by an alien visitor
-// who booked a room and found the paid day itself was mostly rented out.
-// The complaint is the hotel's hours: check-in at four, checkout at ten.
-// Six hours of the paid day belong to someone else entirely — hence the star.
-
+// One-Star Earth — "window" (3/3)
+// An alien visitor rates Earth one star out of five.
+// The complaint: the window does not open, which is described as a
+// feature, and the feature is called fresh air.
+// The verdict is deadpan: no shouting, no exclamation, just one star.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join, resolve } from "node:path";
 
-const firstSentence =
-  "Check-in is at four in the afternoon and checkout is at ten in the morning, so the day I paid for mostly belongs to someone else.";
-const secondSentence = "One star; I would like my six hours back.";
-const entry = firstSentence + " " + secondSentence;
-
 const here = dirname(fileURLToPath(import.meta.url));
-const target = resolve(process.env.MAKEFUN_OUTPUT_DIR ?? join(here, "out"));
-mkdirSync(target, { recursive: true });
-writeFileSync(join(target, "entry.txt"), entry);
+const root = resolve(here);
+const rawOut = process.env.MAKEFUN_OUTPUT_DIR || join(root, "out");
+const outDir = resolve(rawOut);
+const entry =
+  "The window does not open, which is described as a feature, and the feature is called fresh air. One star; the air in here is older than the building.";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), entry);
